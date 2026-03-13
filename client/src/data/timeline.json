@@ -1,0 +1,37 @@
+[
+  {
+    "year": "2024 — May 2028",
+    "title": "B.S. Computer Science, Minor in Applied Mathematics",
+    "organization": "Texas State University, San Marcos, TX",
+    "description": "GPA: 4.0/4.0. Relevant coursework includes Data Structures, Discrete Mathematics, Probability & Statistics, and Foundations of CS. Actively building projects in ML, data analysis, and backend systems alongside coursework.",
+    "type": "education"
+  },
+  {
+    "year": "Fall 2024, Spring 2025, Fall 2025",
+    "title": "Dean's List — Three Consecutive Semesters",
+    "organization": "Texas State University",
+    "description": "Recognized for academic excellence across three consecutive semesters while maintaining a 4.0 GPA and actively working on technical projects.",
+    "type": "achievement"
+  },
+  {
+    "year": "2024 — 2025",
+    "title": "University Datathon — Research Poster Presentation",
+    "organization": "Texas State University Datathon",
+    "description": "Presented findings from a road safety and weather impact analysis as a research poster. Applied spatial autocorrelation (Moran's I), statistical modeling, and an ML classifier achieving 80%+ accuracy on 160,000+ NHTSA FARS records.",
+    "type": "achievement"
+  },
+  {
+    "year": "June 2024 — Present",
+    "title": "Barista",
+    "organization": "Starbucks, Texas State University",
+    "description": "Processing 200+ daily transactions in a high-volume campus environment. Collaborating with a team of 8+ to optimize workflow during peak hours and mentoring 3 new team members.",
+    "type": "work"
+  },
+  {
+    "year": "June 2021 — June 2024",
+    "title": "Mathematics Tutor",
+    "organization": "Nepal",
+    "description": "Tutored 20+ students in Algebra, Trigonometry, Geometry, and PreCalculus. Improved average test scores by 25% through customized lesson plans and structured teaching materials, achieving a 95% student satisfaction rate.",
+    "type": "work"
+  }
+]

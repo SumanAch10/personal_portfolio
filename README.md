@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Personal Portfolio
 
-## Getting Started
+A full-stack personal portfolio website built with React + Vite (frontend) and Flask (backend).
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+**Frontend:** React 18, Vite, Tailwind CSS, Framer Motion, Lucide React, React Router
+**Backend:** Flask, Flask-CORS, python-dotenv, SQLite
+
+## Project Structure
+
+```
+personal_portfolio/
+├── client/                    # React frontend
+│   ├── public/
+│   │   └── resume.pdf         # Place your resume PDF here
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── ui/            # Button, Badge, SectionHeading
+│   │   │   ├── sections/      # HeroSection, AboutSection, etc.
+│   │   │   ├── Navbar.jsx
+│   │   │   └── Footer.jsx
+│   │   ├── data/              # projects.json, skills.json, timeline.json
+│   │   ├── hooks/             # useContactForm
+│   │   ├── pages/             # Home.jsx
+│   │   ├── utils/             # api.js
+│   │   ├── styles/            # index.css
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.js
+│   └── tailwind.config.js
+│
+└── server/                    # Flask backend
+    ├── app/
+    │   ├── routes/            # contact.py, health.py
+    │   ├── __init__.py        # App factory
+    │   └── database.py        # SQLite setup
+    ├── data/                  # SQLite DB stored here (auto-created)
+    ├── .env.example
+    ├── requirements.txt
+    └── run.py
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Frontend
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+cd client
+npm install
+npm run dev
+```
 
-## Learn More
+Runs at: http://localhost:5173
 
-To learn more about Next.js, take a look at the following resources:
+### Backend
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+cd server
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env            # Edit as needed
+python run.py
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Runs at: http://localhost:5000
 
-## Deploy on Vercel
+## Customization
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. **Personal info** — Update name, headline, and bio in the section components under `src/components/sections/`
+2. **Projects** — Edit `src/data/projects.json`
+3. **Skills** — Edit `src/data/skills.json`
+4. **Timeline** — Edit `src/data/timeline.json`
+5. **Resume** — Drop your `resume.pdf` into `client/public/`
+6. **Social links** — Update links in `Navbar.jsx`, `Footer.jsx`, and `ContactSection.jsx`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Contact Form
+
+Contact messages are stored in a SQLite database at `server/data/portfolio.db`.
+To extend with email notifications, add SMTP config to `server/.env` and wire it into `server/app/routes/contact.py`.
+
+## Deployment
+
+- **Frontend:** Build with `npm run build`, deploy `/dist` to Vercel or Netlify
+- **Backend:** Deploy to Railway, Render, or any Python host; set `CORS_ORIGIN` to your frontend URL

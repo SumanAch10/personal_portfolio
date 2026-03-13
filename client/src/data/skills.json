@@ -1,0 +1,22 @@
+[
+  {
+    "category": "Languages",
+    "skills": ["Python", "JavaScript", "C++"]
+  },
+  {
+    "category": "Backend",
+    "skills": ["Flask", "FastAPI"]
+  },
+  {
+    "category": "Frontend",
+    "skills": ["React.js", "Tailwind CSS"]
+  },
+  {
+    "category": "Database",
+    "skills": ["PostgreSQL"]
+  },
+  {
+    "category": "AI / ML",
+    "skills": ["Machine Learning"]
+  }
+]

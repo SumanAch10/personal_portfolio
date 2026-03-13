@@ -1,0 +1,143 @@
+[
+  {
+    "slug": "why-i-started-writing",
+    "title": "Why I Started Writing Alongside Building",
+    "date": "2025-03-01",
+    "category": "Reflection",
+    "tags": ["learning", "writing", "engineering"],
+    "excerpt": "Writing forces a kind of clarity that building alone doesn't. When I can't explain something in plain language, it usually means I don't fully understand it yet.",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "For a long time I treated writing as something separate from my technical work — something other people did, not engineers. That changed when I noticed that the projects I understood most deeply were the ones I had tried to explain to someone else."
+      },
+      {
+        "type": "paragraph",
+        "text": "Writing forces a kind of clarity that building alone doesn't. When I can't explain something in plain language, it usually means I don't fully understand it yet. That gap is exactly where learning happens."
+      },
+      {
+        "type": "heading",
+        "text": "The gap between doing and understanding"
+      },
+      {
+        "type": "paragraph",
+        "text": "I've built projects that worked and still couldn't explain why certain design decisions were the right ones. I followed tutorials, copied patterns, made things run. But writing about those same projects — even rough notes — forced me to confront the parts I had glossed over."
+      },
+      {
+        "type": "paragraph",
+        "text": "That's what this space is for. Not polished essays. Just honest, structured thinking about things I'm learning, building, and figuring out."
+      },
+      {
+        "type": "heading",
+        "text": "What I want this to be"
+      },
+      {
+        "type": "list",
+        "items": [
+          "A place to work through technical ideas before they become projects",
+          "A record of growth that I can look back on honestly",
+          "Something useful to someone else who is also figuring things out",
+          "A habit that makes me a sharper thinker and communicator"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "If you're reading this and building things too — I hope something here is useful to you."
+      }
+    ]
+  },
+  {
+    "slug": "lessons-from-churn-prediction",
+    "title": "What Building a Churn Prediction Model Taught Me About ML in Practice",
+    "date": "2025-02-14",
+    "category": "Machine Learning",
+    "tags": ["machine learning", "scikit-learn", "deployment", "lessons"],
+    "excerpt": "Deploying a model is a completely different problem than training one. The gap between a working notebook and a working application taught me more than the model itself.",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "When I started the customer churn prediction project, I thought the hard part was getting the model accuracy high enough. I was wrong. The hard part was everything that came after: preprocessing that doesn't break on new input, a deployment environment that actually runs, and a UI that communicates uncertainty honestly."
+      },
+      {
+        "type": "heading",
+        "text": "The pipeline problem"
+      },
+      {
+        "type": "paragraph",
+        "text": "The most important thing I learned is that your preprocessing logic and your model are one artifact, not two. If you fit a scaler on training data and forget to apply it consistently at inference time, your model will silently produce wrong predictions with no error. Using scikit-learn Pipelines with ColumnTransformer made this explicit and testable."
+      },
+      {
+        "type": "heading",
+        "text": "Class imbalance is not just a metric problem"
+      },
+      {
+        "type": "paragraph",
+        "text": "Churned customers were a minority in the dataset. Ignoring this would have produced a model with high accuracy that was essentially useless — predicting 'no churn' for everyone would score well on accuracy but fail completely at its actual purpose. Balanced class weights shifted the model toward actually identifying at-risk customers."
+      },
+      {
+        "type": "heading",
+        "text": "What I'd do differently"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Write tests for the preprocessing pipeline before touching the model",
+          "Log prediction confidence, not just the binary output",
+          "Version the model artifact alongside the code that produced it",
+          "Define the success metric before training, not after"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Deployment made the project real in a way that a local notebook never does. I'd recommend it to anyone learning ML — ship something, even if it's small."
+      }
+    ]
+  },
+  {
+    "slug": "thinking-about-backend-design",
+    "title": "A Few Things I've Learned About Backend Design Early On",
+    "date": "2025-01-20",
+    "category": "Backend Engineering",
+    "tags": ["backend", "API design", "Flask", "system design"],
+    "excerpt": "Good backend design is mostly about being honest about what can go wrong and building for that, not for the happy path.",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "I'm still early in my backend engineering journey, but I've already developed some opinions from building with Flask, working with databases, and reading systems I didn't write. These aren't rules — they're patterns I've noticed that seem to hold up."
+      },
+      {
+        "type": "heading",
+        "text": "Validate at the boundary, trust inside"
+      },
+      {
+        "type": "paragraph",
+        "text": "External input — from users, from other services, from the network — should be validated aggressively at the entry point. Once data is inside your system and has passed validation, you should be able to trust it without re-checking constantly. Validating everywhere creates noise and dilutes the places where validation actually matters."
+      },
+      {
+        "type": "heading",
+        "text": "Error responses are part of your API design"
+      },
+      {
+        "type": "paragraph",
+        "text": "A 500 error with no message is not a valid error response. Whoever is consuming your API — including future you — needs to know what went wrong, whether it's recoverable, and what to do next. Structured, consistent JSON error responses are not extra work; they're part of the contract."
+      },
+      {
+        "type": "heading",
+        "text": "Things I keep coming back to"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Name things after what they represent, not what they do right now",
+          "A route handler should not contain business logic — extract it",
+          "Make the unhappy path explicit, not an afterthought",
+          "Logs are your future self's only clue — write them like you're writing to that person"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "I'm still building up the intuition that comes from working on larger systems. But even at this scale, these patterns have already saved me time and confusion."
+      }
+    ]
+  }
+]

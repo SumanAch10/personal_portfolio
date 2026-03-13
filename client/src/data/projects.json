@@ -1,0 +1,47 @@
+[
+  {
+    "id": "road-safety",
+    "title": "Road Safety & Weather Impact Analysis",
+    "category": "Data Science / Analytics",
+    "description": "Analyzed fatal road crash patterns across the U.S. using transportation safety data enriched with environmental context. Investigated how adverse weather and reduced visibility correlate with crash severity and frequency.",
+    "bullets": [
+      "Mapped spatial and temporal hotspots of fatal crashes to identify high-risk corridors",
+      "Compared clear vs. adverse weather conditions and daylight vs. nighttime crash risk",
+      "Consolidated multi-year FARS datasets into a unified, reproducible analytical workflow",
+      "Produced insights to support transportation safety planning and policy decisions"
+    ],
+    "stack": ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn"],
+    "github": "https://github.com/SumanAch10/road-safety-weather-impact",
+    "live": null
+  },
+  {
+    "id": "churn-prediction",
+    "title": "Customer Churn Prediction",
+    "category": "Machine Learning / Deployment",
+    "description": "Built and deployed a machine learning application that predicts customer churn from account, service, and billing features. Exposes an interactive web interface for real-time churn probability assessment.",
+    "bullets": [
+      "Binary classification with class imbalance handled via balanced logistic regression",
+      "Preprocessing pipeline with feature scaling and one-hot encoding using scikit-learn",
+      "Deployed as a Streamlit app with live prediction probability output",
+      "Enables early identification of at-risk customers to prioritize retention actions"
+    ],
+    "stack": ["Python", "scikit-learn", "Logistic Regression", "Streamlit", "Pandas"],
+    "github": "https://github.com/SumanAch10/Customer_Churn_Prediction",
+    "live": "https://customerchurnprediction-tq9ketjwbrp4somcnrxgpz.streamlit.app/"
+  },
+  {
+    "id": "ecommerce-dashboard",
+    "title": "E-Commerce Customer & Sales Dashboard",
+    "category": "BI / Dashboarding",
+    "description": "Designed an interactive Power BI dashboard to analyze sales performance, customer demographics, channel efficiency, and geographic trends for e-commerce decision-making.",
+    "bullets": [
+      "Tracks actual vs. target sales and surfaces performance variance across teams",
+      "Compares order channels, customer segments, and regional sales distribution",
+      "Supports demographic filtering by age and gender for focused cohort analysis",
+      "Enables monthly and yearly trend analysis for KPI monitoring and business planning"
+    ],
+    "stack": ["Power BI", "DAX", "Power Query", "Data Modeling"],
+    "github": "https://github.com/SumanAch10/e-commerce-dashboard",
+    "live": null
+  }
+]

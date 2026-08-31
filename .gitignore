@@ -4,6 +4,7 @@ client/node_modules/
 
 # Python
 server/venv/
+server/.venv/
 __pycache__/
 *.pyc
 *.pyo
@@ -40,3 +41,5 @@ Thumbs.db
 # Planning docs (local only)
 *.txt
 resources/
+update.md
+Suman_Acharya_Resume.pdf

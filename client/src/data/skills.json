@@ -1,22 +1,18 @@
 [
   {
     "category": "Languages",
-    "skills": ["Python", "JavaScript", "C++"]
+    "skills": ["Python", "C++", "C", "Java", "SQL"]
   },
   {
-    "category": "Backend",
-    "skills": ["Flask", "FastAPI"]
+    "category": "Machine Learning & Data",
+    "skills": ["NumPy", "Pandas", "Scikit-learn", "TensorFlow/Keras", "XGBoost", "Optuna", "Matplotlib", "Seaborn", "GeoPandas"]
   },
   {
-    "category": "Frontend",
-    "skills": ["React.js", "Tailwind CSS"]
+    "category": "AI & Backend",
+    "skills": ["LangChain", "SentenceTransformers", "FastAPI", "Pydantic", "PostgreSQL", "pgvector", "Ollama", "Gradio"]
   },
   {
-    "category": "Database",
-    "skills": ["PostgreSQL"]
-  },
-  {
-    "category": "AI / ML",
-    "skills": ["Machine Learning"]
+    "category": "Deployment & MLOps",
+    "skills": ["Docker", "Docker Compose", "MLflow", "CI/CD (GitHub Actions)", "pytest", "Render", "Git/GitHub"]
   }
 ]

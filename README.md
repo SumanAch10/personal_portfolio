@@ -1,5 +1,5 @@
 # Personal Portfolio
-Live Demo: https://personal-portfolio-qh5drfxpq-contactsumanacharya-9782s-projects.vercel.app/
+Live Demo: https://personal-portfolio-353304040127.us-central1.run.app
 A full-stack personal portfolio website built with React + Vite (frontend) and Flask (backend).
 
 ## Stack
@@ -13,7 +13,7 @@ A full-stack personal portfolio website built with React + Vite (frontend) and F
 personal_portfolio/
 ├── client/                    # React frontend
 │   ├── public/
-│   │   └── resume.pdf         # Place your resume PDF here
+│   │   └── Suman_Acharya_Resume.pdf
 │   ├── src/
 │   │   ├── components/
 │   │   │   ├── ui/            # Button, Badge, SectionHeading
@@ -74,7 +74,7 @@ Runs at: http://localhost:5000
 2. **Projects** — Edit `src/data/projects.json`
 3. **Skills** — Edit `src/data/skills.json`
 4. **Timeline** — Edit `src/data/timeline.json`
-5. **Resume** — Drop your `resume.pdf` into `client/public/`
+5. **Resume** — Drop the PDF into `client/public/` and point `RESUME_FILE` / `RESUME_DOWNLOAD_NAME` in `src/config/assets.js` at it
 6. **Social links** — Update links in `Navbar.jsx`, `Footer.jsx`, and `ContactSection.jsx`
 
 ## Contact Form
@@ -83,6 +83,29 @@ Contact messages are stored in a SQLite database at `server/data/portfolio.db`.
 To extend with email notifications, add SMTP config to `server/.env` and wire it into `server/app/routes/contact.py`.
 
 ## Deployment
+
+### Google Cloud Run (single container)
+
+The root `Dockerfile` builds the React app and serves it from Flask, so the API and
+frontend ship as one same-origin service (`client/src/utils/api.js` already calls
+relative `/api` paths).
+
+```bash
+gcloud run deploy personal-portfolio \
+  --source . \
+  --project personal-portfolio-260830-7532 \
+  --region us-central1 \
+  --allow-unauthenticated \
+  --set-env-vars "DB_PATH=/tmp/portfolio.db,STATIC_DIR=/app/static"
+```
+
+Live: https://personal-portfolio-353304040127.us-central1.run.app
+
+Note: `DB_PATH=/tmp/portfolio.db` means contact messages live only for the lifetime of
+an instance — Cloud Run's filesystem is ephemeral. Move to Firestore or Cloud SQL if
+submissions need to persist.
+
+### Split deployment (Vercel + Python host)
 
 - **Frontend:** Build with `npm run build`, deploy `/dist` to Vercel or Netlify
 - **Backend:** Deploy to Railway, Render, or any Python host; set `CORS_ORIGIN` to your frontend URL

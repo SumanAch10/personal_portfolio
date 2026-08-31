@@ -97,7 +97,7 @@ export default function ProjectsSection() {
             subtitle="A selection of projects that demonstrate technical capability, practical purpose, and problem-solving depth."
           />
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid md:grid-cols-2 gap-5">
             {projectsData.map((project, i) => (
               <ProjectCard key={project.id} project={project} index={i} isInView={isInView} />
             ))}
